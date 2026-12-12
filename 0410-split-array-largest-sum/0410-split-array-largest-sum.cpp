@@ -4,7 +4,6 @@ public:
         int student=1;
         int pages=0;
         for(auto i : nums){
-            if(i > limit) return false;
             if(i+pages > limit){
                 student++;
                 pages = i;
