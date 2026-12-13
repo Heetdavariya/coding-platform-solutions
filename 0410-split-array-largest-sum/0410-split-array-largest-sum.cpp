@@ -1,31 +1,33 @@
 class Solution {
-public:
-    bool ispossible(vector<int>& nums,int limit, int k){
-        int student=1;
-        int pages=0;
-        for(auto i : nums){
-            if(i+pages > limit){
+    bool helper(vector<int>& nums, int k,int mid){
+        int student = 1;
+        int sum = 0;
+        for(int i=0;i<size(nums);i++){
+            sum+=nums[i];
+            if(sum > mid){
                 student++;
-                pages = i;
-            }else{
-                pages+=i;
+                sum = nums[i];
             }
         }
-        if(student > k) return false;
-        return true;
+        return student <= k;
     }
+public:
     int splitArray(vector<int>& nums, int k) {
+        int n = nums.size();
         int low = *max_element(nums.begin(),nums.end());
         int high = accumulate(nums.begin(),nums.end(),0);
-        while(low<high){
-            int mid = (low+high)/2;
-            if(ispossible(nums,mid,k)){
-                high = mid;
+        int ans = -1;
+
+        while(low<=high){
+            int mid = low+(high-low)/2;
+            if(helper(nums,k,mid)){
+                ans = mid;
+                high = mid - 1;
             }else{
-                low = mid+1;
+                low = mid + 1;
             }
         }
-        return high;
+        return ans;
     }
 };
 
