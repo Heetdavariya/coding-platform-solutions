@@ -27,11 +27,8 @@ public:
         while (steps--) {
             newTail = newTail->next;
         }
-
         ListNode* newHead = newTail->next;
-
-        newTail->next = nullptr;
-
+        newTail->next = NULL;
         return newHead;
     }
 };
