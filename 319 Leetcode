@@ -1,0 +1,27 @@
+class Solution {
+public:
+    int bulbSwitch(int n) {
+        // vector<int> bulb(n,0);
+        // for(int i=1;i<=n;i++){
+        //     if(i==1){
+        //         for(int j=0;j<n;j++){
+        //             bulb[j] = 1;
+        //         }
+        //     }else{
+        //         for(int j=i;j<=n;j+=i){
+        //             if(bulb[j-1] == 0){
+        //                 bulb[j-1] = 1;
+        //             }else{
+        //                 bulb[j-1] = 0;
+        //             }
+        //         }
+        //     }
+        // }
+        // int cnt=0;
+        // for(int j=0;j<n;j++){
+        //     if(bulb[j] == 1) cnt++;
+        // }
+        // return cnt;
+        return (int)sqrt(n);
+    }
+};
