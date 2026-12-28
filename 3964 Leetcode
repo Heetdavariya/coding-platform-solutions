@@ -1,0 +1,38 @@
+class Solution {
+public:
+    int minLights(vector<int>& lights) {
+        int cnt = 0;
+        int n = size(lights);
+        vector<int> lamp(n+1,0);
+        for(int i=0;i<n;i++){
+            if(lights[i] != 0){
+                int st = max(0,i-lights[i]);
+                int end = min(n-1,i+lights[i]);
+                lamp[st]++;
+                lamp[end+1]--;
+            }
+        }
+        int sum=0;
+        for(int i=0;i<n+1;i++){
+            sum+=lamp[i];
+            lamp[i] = sum;
+        }
+        
+        for(int i=0;i<n;i++){
+            if(lamp[i] == 0){
+                if(i+1 < n && lamp[i+1] == 0){
+                    cnt++;
+                    lamp[i] = 1;
+                    lamp[i+1] = 1;
+                    if(i+2 < n) lamp[i+2] = 1; 
+                }else{
+                    cnt++;
+                    if(i-1 >= 0)lamp[i-1] = 1;
+                    lamp[i] = 1;
+                    if(i+1 < n)lamp[i+1] = 1;
+                }
+            }
+        }
+        return cnt;
+    }
+};
