@@ -1,0 +1,28 @@
+class Solution {
+public:
+    string longestPalindrome(string s) {
+        int len = s.length();
+        int maxx = 0;
+        int start=0;
+        
+        for(int i=0;i<len;i++){
+            int l=i,r=i;
+            while(l>=0 && r<len && s[l] == s[r]){
+                if(r-l+1 > maxx){
+                    start = l;
+                    maxx = r-l+1;
+                }
+                r++,l--;
+            }
+            l=i,r=i+1;
+            while(l>=0 && r<len && s[l] == s[r]){
+                if(r-l+1 > maxx){
+                    start = l;
+                    maxx = r-l+1;
+                }
+                r++,l--;
+            }
+        }
+        return s.substr(start,maxx);
+    }
+};
