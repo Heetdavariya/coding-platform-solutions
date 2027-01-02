@@ -1,0 +1,20 @@
+class Solution {
+public:
+    int secondHighest(string s) {
+        string digit;
+        for(auto i : s){
+            if(i>=48 && i<=57) digit+=i;
+        }
+        int cnt = 0;
+        int last = -1;
+        sort(digit.begin(),digit.end());
+        for(int i = digit.length()-1;i>=0;i--){
+            if(digit[i] - '0' != last){
+                last = digit[i] - '0';
+                cnt++;
+            }
+            if(cnt == 2) return last;
+        }
+        return -1;
+    }
+};
